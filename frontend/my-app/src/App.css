@@ -1,0 +1,37 @@
+.app {
+  min-height: 100vh;
+  transition: all 0.4s ease;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* 🌙 DARK MODE */
+.app.dark {
+  background: radial-gradient(circle at top, #1f2937, #0f172a);
+  color: #f9fafb;
+}
+
+/* 🌞 LIGHT MODE */
+.app.light {
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+  color: #0f172a;
+}
+
+/* Toggle button */
+.theme-toggle {
+  position: fixed;
+  top: 15px;
+  right: 20px;
+  padding: 10px 16px;
+  border-radius: 25px;
+  border: none;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  cursor: pointer;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+.app.light .theme-toggle {
+  background: rgba(255, 255, 255, 0.9);
+  color: black;
+}

@@ -1,0 +1,22 @@
+.ai-insight {
+  margin-top: 20px;
+  padding: 18px 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(0,255,200,0.15), rgba(0,120,255,0.15));
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+  animation: fadeInUp 0.4s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
