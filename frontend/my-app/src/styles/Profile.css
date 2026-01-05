@@ -1,0 +1,178 @@
+.profile-wrapper {
+  position: relative;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 🌫 Overlay
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 0;
+} */
+
+/* 🔤 Jumbled Typography */
+.jumble-text {
+  position: absolute;
+  top: 12%;
+  left: 6%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.jumble-text span {
+  display: block;
+  font-weight: 900;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  user-select: none;
+
+  /* FULL BLACK */
+  color: #000;
+
+  /* remove gradient effects */
+  background: none;
+  -webkit-text-fill-color: #000;
+
+  /* control visibility */
+  opacity: 0.60;
+
+  /* soft depth (optional) */
+  text-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Individual words */
+.jt-1 {
+  font-size: clamp(64px, 10vw, 130px);
+  transform: rotate(-6deg);
+}
+
+.jt-2 {
+  font-size: clamp(52px, 8vw, 110px);
+  margin-left: 60px;
+  margin-top: -20px;
+  transform: rotate(4deg);
+}
+
+.jt-3 {
+  font-size: clamp(40px, 6vw, 80px);
+  margin-left: 140px;
+  margin-top: -10px;
+}
+
+.jt-4 {
+  font-size: clamp(18px, 3vw, 28px);
+  margin-left: 10px;
+  margin-top: 20px;
+  letter-spacing: 10px;
+  opacity: 0.18;
+}
+
+/* 🧍 Profile Card */
+.profile-content {
+  position: relative;
+  z-index: 2;
+  max-width: 480px;
+  width: 90%;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 40px;
+  border-radius: 24px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  animation: fadeUp 0.8s ease;
+}
+
+.profile-content h1 {
+  margin-bottom: 6px;
+}
+
+.role {
+  opacity: 0.7;
+  margin-bottom: 24px;
+}
+
+/* 👤 Avatar */
+.avatar-circle {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6a5acd, #00c9ff);
+  color: #fff;
+  font-size: 36px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 📦 Info Grid */
+.info-grid {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.info-grid div {
+  background: #f4f6ff;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.info-grid span {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.uid-box p {
+  word-break: break-all;
+  font-size: 13px;
+}
+
+/* 🚪 Logout */
+.logout-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ff4b5c, #ff1744);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+/* ✨ Animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 📱 Mobile */
+@media (max-width: 768px) {
+  .jumble-text {
+    top: 6%;
+    left: 4%;
+  }
+
+  .jt-2 {
+    margin-left: 30px;
+  }
+
+  .jt-3 {
+    margin-left: 80px;
+  }
+}

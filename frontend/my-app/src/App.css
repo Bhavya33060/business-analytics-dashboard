@@ -7,7 +7,7 @@
 /* 🌙 DARK MODE */
 .app.dark {
   background: radial-gradient(circle at top, #1f2937, #0f172a);
-  color: #f9fafb;
+  color: #111111;
 }
 
 /* 🌞 LIGHT MODE */

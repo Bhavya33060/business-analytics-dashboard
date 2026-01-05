@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import SummaryCard from "../components/SummaryCard";
 import RevenueBarChart from "../components/RevenueBarChart";
 import MonthlyRevenueChart from "../components/MonthlyRevenueChart";
+import AIInsight from "../components/AIInsight";
+import RecommendationPanel from "../components/RecommendationPanel";
 import {
   getSummary,
   getRevenueByProduct,
@@ -10,7 +12,9 @@ import {
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import "../styles/Dashboard.css";
-import AIInsight from "../components/AIInsight";
+import AnomalyCard from "../components/AnomalyCard";
+import HypothesisCard from "../components/HypothesisCard";
+
 
 
 const Dashboard = () => {
@@ -20,13 +24,29 @@ const Dashboard = () => {
   const [monthlyData, setMonthlyData] = useState([]);
   const [theme, setTheme] = useState("dark");
   const [selectedProduct, setSelectedProduct] = useState("All");
+  const [isStreaming, setIsStreaming] = useState(false);
 
+  /* ================= INITIAL LOAD + REAL-TIME ================= */
   useEffect(() => {
+    // Initial load
     getSummary().then(setSummary);
     getRevenueByProduct().then(setProductData);
     getMonthlyRevenue().then(setMonthlyData);
+
+    // 🔴 Real-time (Kafka-like simulation)
+    const interval = setInterval(() => {
+      setIsStreaming(true);
+
+      getMonthlyRevenue().then((data) => {
+        setMonthlyData(data);
+        setTimeout(() => setIsStreaming(false), 600);
+      });
+    }, 3000); // every 3 seconds
+
+    return () => clearInterval(interval);
   }, []);
 
+  /* ================= EXPORT PDF ================= */
   const exportPDF = () => {
     html2canvas(document.querySelector(".dashboard")).then((canvas) => {
       const pdf = new jsPDF("landscape");
@@ -44,57 +64,69 @@ const Dashboard = () => {
 
   return (
     <div className={`dashboard ${theme}`}>
-      <h1>📊 Business Analytics Dashboard</h1>
+      {/* ================= HEADER ================= */}
+      <div className="dashboard-header">
+        <h1>
+          📊 Business Analytics Dashboard
+          {isStreaming && <span className="live-badge">● LIVE</span>}
+        </h1>
 
-      <button className="theme-toggle" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
-        {theme === "dark" ? "🌞 Light" : "🌙 Dark"}
-      </button>
+        <div className="header-actions">
+          <button
+            className="theme-toggle"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          >
+            {theme === "dark" ? "🌞 Light Mode" : "🌙 Dark Mode"}
+          </button>
 
-      <button className="export-btn" onClick={exportPDF}>📄 Export PDF</button>
+          <button className="export-btn" onClick={exportPDF}>
+            📄 Export PDF
+          </button>
+        </div>
+      </div>
 
+      {/* ================= KPI CARDS ================= */}
       <div className="card-grid">
         <SummaryCard
           title="Total Revenue"
           value={`₹ ${summary.total_revenue}`}
           icon="💰"
           trend={12}
-          gradient="linear-gradient(135deg,#667eea,#764ba2)"
           onClick={() => setSelectedCard("revenue")}
         />
+
         <SummaryCard
           title="Total Orders"
           value={summary.total_orders}
           icon="📦"
           trend={-5}
-          gradient="linear-gradient(135deg,#43cea2,#185a9d)"
           onClick={() => setSelectedCard("orders")}
         />
+
         <SummaryCard
           title="Top Product"
           value={summary.top_product}
           icon="⭐"
-          gradient="linear-gradient(135deg,#f7971e,#ffd200)"
           onClick={() => setSelectedCard("product")}
         />
       </div>
 
+      {/* ================= AI INSIGHTS ================= */}
       {selectedCard && (
         <div className="info-panel">
           {selectedCard === "revenue" && (
-  <AIInsight text="Revenue is growing steadily. Consider expanding high-performing product categories." />
-)}
-
-{selectedCard === "orders" && (
-  <AIInsight text="Order volume dipped slightly. Promotional offers could improve conversions." />
-)}
-
-{selectedCard === "product" && (
-  <AIInsight text="Laptop dominates revenue. Bundling accessories may increase AOV." />
-)}
-
+            <AIInsight text="📈 Revenue is trending upward. Focus on scaling high-margin products." />
+          )}
+          {selectedCard === "orders" && (
+            <AIInsight text="⚠️ Orders dipped slightly. Targeted promotions may improve conversions." />
+          )}
+          {selectedCard === "product" && (
+            <AIInsight text="🥇 Laptop dominates revenue. Cross-sell accessories to increase AOV." />
+          )}
         </div>
       )}
 
+      {/* ================= FILTER ================= */}
       <select
         className="product-filter"
         value={selectedProduct}
@@ -102,26 +134,31 @@ const Dashboard = () => {
       >
         <option value="All">All Products</option>
         {productData.map((p) => (
-          <option key={p.product} value={p.product}>{p.product}</option>
+          <option key={p.product} value={p.product}>
+            {p.product}
+          </option>
         ))}
       </select>
 
+      {/* ================= CHARTS ================= */}
       <div className="charts-grid">
         <RevenueBarChart data={filteredProducts} />
         <MonthlyRevenueChart data={monthlyData} />
       </div>
-      {/* 📊 Insights Section */}
-<div className="insights">
-  <h2>📌 Key Insights</h2>
 
-  <ul>
-    <li>📈 Revenue grew <b>+18%</b> compared to last month</li>
-    <li>🥇 <b>{summary.top_product}</b> contributes the highest revenue</li>
-    <li>⚠️ February shows the lowest sales — needs attention</li>
-    <li>💡 High-value products drive most of the income</li>
-  </ul>
-</div>
+      {/* ================= RECOMMENDATION ANALYSIS ================= */}
+      <RecommendationPanel />
 
+      {/* ================= KEY INSIGHTS ================= */}
+      <div className="insights">
+        <h2>📌 Key Insights</h2>
+        <ul>
+          <li>📈 Revenue grew <b>+18%</b> month-over-month</li>
+          <li>🥇 <b>{summary.top_product}</b> contributes the highest revenue</li>
+          <li>⚠️ February recorded the lowest sales volume</li>
+          <li>💡 High-value products drive most of the income</li>
+        </ul>
+      </div>
     </div>
   );
 };

@@ -8,12 +8,12 @@ import {
 } from "recharts";
 
 const MonthlyRevenueChart = ({ data }) => {
-  if (!Array.isArray(data)) return null;
+  if (!Array.isArray(data) || data.length === 0) return null;
 
   return (
     <div className="chart-box">
       <h2>Monthly Revenue Trend</h2>
-      <ResponsiveContainer width="100%" height={300}>
+      <ResponsiveContainer width="100%" height={320}>
         <LineChart data={data}>
           <XAxis dataKey="month" />
           <YAxis />
@@ -21,8 +21,9 @@ const MonthlyRevenueChart = ({ data }) => {
           <Line
             type="monotone"
             dataKey="revenue"
-            stroke="#4fd1c5"
+            stroke="#22d3ee"
             strokeWidth={3}
+            dot={{ r: 5 }}
             animationDuration={1200}
           />
         </LineChart>

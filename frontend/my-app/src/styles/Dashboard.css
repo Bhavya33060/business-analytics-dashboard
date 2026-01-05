@@ -40,17 +40,17 @@
 }
 .charts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
   gap: 40px;
   margin-top: 50px;
 }
 
 .chart-box {
-  background: rgba(255, 255, 255, 0.12);
-  padding: 30px;
-  border-radius: 22px;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+  min-height: 380px;
+  overflow: hidden;
 }
+
+
 
 .chart-box h2 {
   margin-bottom: 20px;
@@ -91,3 +91,140 @@
   font-size: 18px;
   margin: 12px 0;
 }
+.summary-card {
+  padding: 28px;
+  border-radius: 22px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+}
+
+.summary-card:hover {
+  transform: translateY(-6px) scale(1.03);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-title {
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.card-icon {
+  font-size: 26px;
+}
+
+.card-value {
+  margin-top: 18px;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.kpi-trend {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.kpi-trend.up {
+  color: #22c55e;
+}
+
+.kpi-trend.down {
+  color: #ef4444;
+}
+
+.chart-box {
+  padding: 30px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+}
+.recommendation-panel {
+  margin-top: 60px;
+  padding: 40px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 30px 70px rgba(0,0,0,0.45);
+}
+
+.recommendation-panel h2 {
+  margin-bottom: 10px;
+  font-size: 26px;
+}
+
+.rec-subtitle {
+  margin-bottom: 25px;
+  opacity: 0.9;
+}
+
+.rec-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.rec-card {
+  padding: 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.rec-card:hover {
+  transform: translateY(-6px) scale(1.03);
+}
+
+.rec-card h3 {
+  margin-bottom: 10px;
+}
+
+.rec-metrics {
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rec-footer {
+  margin-top: 25px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.anomaly-card {
+  padding: 25px;
+  border-radius: 20px;
+  margin-top: 30px;
+  font-weight: 600;
+}
+
+.anomaly-card.normal {
+  background: rgba(34,197,94,0.15);
+  color: #22c55e;
+}
+
+.anomaly-card.alert {
+  background: rgba(239,68,68,0.15);
+  color: #ef4444;
+}
+
+.danger { font-size: 18px; }
+.safe { font-size: 18px; }
+.hypothesis-card {
+  padding: 25px;
+  border-radius: 20px;
+  margin-top: 30px;
+  background: rgba(255,255,255,0.12);
+}
+
+.sig { color: #22c55e; }
+.ns { color: #facc15; }
